@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternHub - Portal Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Dark Mode Toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="login-decoration">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+        
+        <div class="login-content">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <h1>InternHub</h1>
+                </div>
+                <p class="tagline">Empowering tomorrow's professionals</p>
+            </div>
+
+            <div class="login-box">
+                <div class="role-selector">
+                    <button class="role-btn active" data-role="intern" onclick="switchRole('intern')" aria-label="Switch to intern login">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Intern Login</span>
+                    </button>
+                    <button class="role-btn" data-role="admin" onclick="switchRole('admin')" aria-label="Switch to admin login">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin Login</span>
+                    </button>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="alertMessage" class="alert" style="display: none;"></div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            placeholder="you@example.com"
+                            aria-required="true"
+                            aria-describedby="emailError">
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required 
+                                placeholder="••••••••"
+                                aria-required="true"
+                                aria-describedby="passwordError">
+                            <button type="button" class="toggle-password" onclick="togglePassword('password')" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" onclick="showForgotPassword()" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                        <div class="spinner" style="display: none;"></div>
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <a href="#" onclick="showRegisterModal()">Don't have an account? Register</a>
+                </div>
+
+                <div class="demo-credentials">
+                    <h4><i class="fas fa-info-circle"></i> Demo Credentials</h4>
+                    <div class="demo-info">
+                        <div><strong>Intern:</strong> intern@demo.com / intern123</div>
+                        <div><strong>Admin:</strong> admin@demo.com / admin123</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal" role="dialog" aria-labelledby="registerTitle" aria-modal="true">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()" aria-label="Close modal">&times;</span>
+            <h2 id="registerTitle"><i class="fas fa-user-plus"></i> Register as Intern</h2>
+            
+            <div id="regAlertMessage" class="alert" style="display: none;"></div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regFirstName">First Name *</label>
+                        <input type="text" id="regFirstName" required aria-required="true">
+                        <span class="error-message" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="regLastName">Last Name *</label>
+                        <input type="text" id="regLastName" required aria-required="true">
+                        <span class="error-message" id="lastNameError"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email *</label>
+                    <input type="email" id="regEmail" required aria-required="true">
+                    <span class="error-message" id="regEmailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPhone">Phone Number *</label>
+                    <input type="tel" id="regPhone" required pattern="[0-9+\-\s()]{10,}" aria-required="true">
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regCollege">College/University *</label>
+                    <input type="text" id="regCollege" required aria-required="true">
+                    <span class="error-message" id="collegeError"></span>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regDepartment">Department *</label>
+                        <input type="text" id="regDepartment" required aria-required="true">
+                        <span class="error-message" id="departmentError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="regYear">Year *</label>
+                        <select id="regYear" required aria-required="true">
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                        <span class="error-message" id="yearError"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password * (min 6 characters)</label>
+                    <div class="password-input">
+                        <input type="password" id="regPassword" required minlength="6" aria-required="true">
+                        <button type="button" class="toggle-password" onclick="togglePassword('regPassword')" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="regPasswordError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password *</label>
+                    <div class="password-input">
+                        <input type="password" id="regConfirmPassword" required minlength="6" aria-required="true">
+                        <button type="button" class="toggle-password" onclick="togglePassword('regConfirmPassword')" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="registerBtn">
+                    <span>Register</span>
+                    <i class="fas fa-check"></i>
+                    <div class="spinner" style="display: none;"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal" role="dialog" aria-labelledby="forgotTitle" aria-modal="true">
+        <div class="modal-content">
+            <span class="close" onclick="closeForgotPassword()" aria-label="Close modal">&times;</span>
+            <h2 id="forgotTitle"><i class="fas fa-key"></i> Reset Password</h2>
+            
+            <div id="forgotAlertMessage" class="alert" style="display: none;"></div>
+
+            <p style="margin-bottom: 1.5rem; color: var(--gray);">
+                Enter your email address and we'll send you a link to reset your password.
+            </p>
+            
+            <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)" novalidate>
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <input type="email" id="forgotEmail" required aria-required="true">
+                    <span class="error-message" id="forgotEmailError"></span>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="forgotBtn">
+                    <span>Send Reset Link</span>
+                    <i class="fas fa-paper-plane"></i>
+                    <div class="spinner" style="display: none;"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

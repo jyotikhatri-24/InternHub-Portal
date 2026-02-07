@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - InternHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-rocket"></i>
+                    <h2>InternHub</h2>
+                </div>
+                <div class="user-info">
+                    <h3>Admin User</h3>
+                    <p>System Administrator</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" onclick="showSection('overview')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('interns')">
+                    <i class="fas fa-users"></i>
+                    <span>Manage Interns</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('tasks')">
+                    <i class="fas fa-tasks"></i>
+                    <span>Manage Tasks</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('submissions')">
+                    <i class="fas fa-inbox"></i>
+                    <span>Review Submissions</span>
+                </a>
+            </nav>
+            
+            <div style="padding: 0 1rem; margin-top: auto;">
+                <button class="btn logout-btn" onclick="logout()" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overviewSection">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>Admin Dashboard</h1>
+                        <p>System overview and statistics</p>
+                    </div>
+                    <div class="top-actions">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="statsGrid"></div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <div id="recentActivity"></div>
+                </div>
+            </section>
+
+            <!-- Interns Section -->
+            <section id="internsSection" style="display: none;">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>Manage Interns</h1>
+                        <p>View all registered interns</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>All Interns</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="internsTable"></table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section id="tasksSection" style="display: none;">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>Manage Tasks</h1>
+                        <p>Create and assign tasks to interns</p>
+                    </div>
+                    <div class="top-actions">
+                        <button class="btn btn-secondary" onclick="showAddTaskModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Task</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>All Tasks</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="tasksTable"></table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submissions Section -->
+            <section id="submissionsSection" style="display: none;">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>Review Submissions</h1>
+                        <p>Approve or reject intern submissions</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>Pending Submissions</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="submissionsTable"></table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddTaskModal()">&times;</span>
+            <h2><i class="fas fa-plus-circle"></i> Create New Task</h2>
+            <form id="addTaskForm" onsubmit="handleAddTask(event)">
+                <div class="form-group">
+                    <label for="taskIntern">Assign to Intern</label>
+                    <select id="taskIntern" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskAssignedDate">Assigned Date</label>
+                        <input type="date" id="taskAssignedDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date</label>
+                        <input type="date" id="taskDueDate" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span>Create Task</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReviewModal()">&times;</span>
+            <h2><i class="fas fa-clipboard-check"></i> Review Submission</h2>
+            <div id="reviewContent"></div>
+            <form id="reviewForm" onsubmit="handleReview(event)">
+                <input type="hidden" id="reviewTaskId">
+                <div class="form-group">
+                    <label for="feedback">Feedback</label>
+                    <textarea id="feedback" rows="4" required placeholder="Provide feedback for the intern..."></textarea>
+                </div>
+                <div class="action-btns" style="gap: 1rem;">
+                    <button type="button" class="btn btn-danger" onclick="rejectTask()">
+                        <i class="fas fa-times"></i>
+                        <span>Reject</span>
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i>
+                        <span>Approve</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

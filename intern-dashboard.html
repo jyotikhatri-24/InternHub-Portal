@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Dashboard - InternHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-rocket"></i>
+                    <h2>InternHub</h2>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" onclick="showSection('overview')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('tasks')">
+                    <i class="fas fa-tasks"></i>
+                    <span>My Tasks</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('certificates')">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificates</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            
+            <div style="padding: 0 1rem; margin-top: auto;">
+                <button class="btn logout-btn" onclick="logout()" style="width: 100%;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overviewSection">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>Dashboard Overview</h1>
+                        <p>Welcome back! Here's your progress summary</p>
+                    </div>
+                    <div class="top-actions">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>Recent Tasks</h2>
+                        <a href="#" class="btn btn-outline btn-sm" onclick="showSection('tasks')">View All</a>
+                    </div>
+                    <div class="table-container">
+                        <table id="recentTasksTable">
+                            <!-- Will be populated by JavaScript -->
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section id="tasksSection" style="display: none;">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>My Tasks</h1>
+                        <p>Manage and submit your assigned tasks</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>All Tasks</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="allTasksTable">
+                            <!-- Will be populated by JavaScript -->
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certificates Section -->
+            <section id="certificatesSection" style="display: none;">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>My Certificates</h1>
+                        <p>View and download your earned certificates</p>
+                    </div>
+                </div>
+
+                <div class="content-card" id="certificatesContent">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profileSection" style="display: none;">
+                <div class="top-bar">
+                    <div class="page-title">
+                        <h1>My Profile</h1>
+                        <p>View and update your information</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>Personal Information</h2>
+                    </div>
+                    <div id="profileContent">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Task Submission Modal -->
+    <div id="submitTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSubmitModal()">&times;</span>
+            <h2><i class="fas fa-upload"></i> Submit Task</h2>
+            <form id="submitTaskForm" onsubmit="handleTaskSubmit(event)">
+                <input type="hidden" id="submitTaskId">
+                <div class="form-group">
+                    <label for="submissionLink">Submission Link (GitHub/Drive/etc.)</label>
+                    <input type="url" id="submissionLink" required placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="submissionNotes">Notes (Optional)</label>
+                    <textarea id="submissionNotes" rows="4" placeholder="Any additional information..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span>Submit Task</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/intern-dashboard.js"></script>
+</body>
+</html>
